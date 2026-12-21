@@ -18,10 +18,13 @@ Développé en Swift avec AppKit (TextKit 1), sans Electron, Qt ni dépendance e
 ```bash
 cd ~/Projets/NppMac
 ./build.sh                 # build release + assemblage de build/NppMac.app
+./build.sh debug           # variante debug (aussi : --debug, -d)
+./build.sh release         # variante release explicite (aussi : --release, -r)
+./build.sh --help          # affiche l'utilisation
 open build/NppMac.app
 ```
 
-`build.sh` copie le binaire et `Resources/Info.plist` dans `build/NppMac.app`, puis signe l'application en ad-hoc (`codesign -s -`).
+`build.sh [debug|release]` (release par défaut) compile la configuration choisie, copie le binaire et `Resources/Info.plist` dans `build/NppMac.app`, puis signe l'application en ad-hoc (`codesign -s -`).
 
 ### Options en ligne de commande
 
